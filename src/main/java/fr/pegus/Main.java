@@ -1,7 +1,12 @@
 package fr.pegus;
 
-public class Main {
-    public static void main(String[] args) {
-        System.out.println("Hello world!");
+import org.bukkit.plugin.java.JavaPlugin;
+
+public class Main extends JavaPlugin{
+
+    @Override
+    public void onEnable(){
+        this.getLogger().info("Loading Evolution plugin");
+        this.getLogger().info("Plugin Evolution loaded");
     }
 }

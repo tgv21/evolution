@@ -1,5 +1,5 @@
 name: Evolution
 version: 1.0
 authors: ["TGV2107", "History54"]
-main: fr.civilisation.Main
-api-version: 1.19
+main: fr.pegus.Main
+api-version: 1.21
