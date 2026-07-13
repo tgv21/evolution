@@ -1,1 +1,3 @@
+fr\pegus\database\Database.class
 fr\pegus\Main.class
+fr\pegus\database\DatabaseException.class
