@@ -1,0 +1,34 @@
+package fr.pegus.database;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.List;
+
+import fr.pegus.database.migrations.CivilisationMigration;
+import fr.pegus.database.migrations.Migration;
+
+public class MigrationManager {
+
+    private static final List<Class<? extends Migration>> migrationList = List.of(
+        CivilisationMigration.class
+    );
+
+    private final Connection conn;
+    
+    public MigrationManager(Connection conn){
+        this.conn = conn;
+    }
+
+    public void migrate(){
+        for (Class<? extends Migration> migrationClass : MigrationManager.migrationList) {
+            try{
+                Migration migration = migrationClass.getDeclaredConstructor().newInstance();
+                migration.migrate(conn);
+            }catch(SQLException e){
+                System.out.println("Error while migration: " + migrationClass.getName());
+            }catch(Exception e){
+                e.printStackTrace();
+            }
+        }
+    }
+}

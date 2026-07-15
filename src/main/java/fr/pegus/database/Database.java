@@ -41,7 +41,8 @@ public class Database {
     }
 
     public void migrate() {
-        //TODO
+        MigrationManager manager = new MigrationManager(this.connection);
+        manager.migrate();
     }
 
     public Connection getConnection() {
