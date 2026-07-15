@@ -9,9 +9,10 @@ public class Main extends JavaPlugin{
     @Override
     public void onEnable(){
 
-        this.getLogger().info("Loading Evolution plugin");
-        
+        this.getLogger().info("Loading Evolution plugin...");
+
         Database db = Database.getInstance();
+        db.migrate();
 
         this.getLogger().info("Plugin Evolution loaded");
     }

@@ -1,6 +1,6 @@
 package fr.pegus.database;
 
-public class DatabaseException extends RuntimeException{
+public class DatabaseException extends RuntimeException {
     
     public DatabaseException(String message) {
         super(message);
