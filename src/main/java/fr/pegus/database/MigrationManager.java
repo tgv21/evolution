@@ -5,11 +5,13 @@ import java.sql.SQLException;
 import java.util.List;
 
 import fr.pegus.database.civilisation.CivilisationMigration;
+import fr.pegus.database.player.PlayerMigration;
 
 public class MigrationManager {
 
     private static final List<Class<? extends Migration>> migrationList = List.of(
-        CivilisationMigration.class
+        CivilisationMigration.class,
+        PlayerMigration.class
     );
 
     private final Connection conn;
