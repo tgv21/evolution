@@ -1,6 +1,8 @@
 fr\pegus\database\MigrationManager.class
+fr\pegus\database\civilisation\CivilisationRepository.class
 fr\pegus\database\DatabaseException.class
-fr\pegus\database\migrations\Migration.class
-fr\pegus\database\migrations\CivilisationMigration.class
+fr\pegus\database\civilisation\CivilisationEntity.class
+fr\pegus\database\civilisation\CivilisationMigration.class
+fr\pegus\database\Migration.class
 fr\pegus\database\Database.class
 fr\pegus\Main.class

@@ -4,8 +4,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
-import fr.pegus.database.migrations.CivilisationMigration;
-import fr.pegus.database.migrations.Migration;
+import fr.pegus.database.civilisation.CivilisationMigration;
 
 public class MigrationManager {
 

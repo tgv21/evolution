@@ -1,4 +1,4 @@
-package fr.pegus.database.migrations;
+package fr.pegus.database;
 
 import java.sql.Connection;
 import java.sql.SQLException;

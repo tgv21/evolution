@@ -1,8 +1,10 @@
-package fr.pegus.database.migrations;
+package fr.pegus.database.civilisation;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
+
+import fr.pegus.database.Migration;
 
 public class CivilisationMigration implements Migration {
 
@@ -12,8 +14,7 @@ public class CivilisationMigration implements Migration {
         String request = """
             CREATE TABLE IF NOT EXISTS civilisation (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                type TEXT NOT NULL
+                name TEXT NOT NULL UNIQUE
             );
             """;
         
