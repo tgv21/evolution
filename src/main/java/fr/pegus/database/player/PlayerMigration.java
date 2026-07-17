@@ -15,7 +15,9 @@ public class PlayerMigration implements Migration {
             CREATE TABLE IF NOT EXISTS player (
                 uuid TEXT PRIMARY KEY,
                 discord_id TEXT NOT NULL UNIQUE,
-                civilisation_id INTEGER
+                civilisation_id INTEGER NOT NULL,
+
+                FOREIGN KEY (civilisation_id) REFERENCES civilisation(id)
             );
             """;
 
