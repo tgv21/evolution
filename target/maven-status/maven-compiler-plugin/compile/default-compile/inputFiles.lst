@@ -5,4 +5,10 @@ c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\mai
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\DatabaseException.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\Migration.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\MigrationManager.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\player\PlayerEntity.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\player\PlayerMigration.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\player\PlayerRepository.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\tech\TechEntity.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\tech\TechMigration.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\tech\TechRepository.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\Main.java
