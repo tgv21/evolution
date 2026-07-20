@@ -4,7 +4,7 @@ import java.util.UUID;
 
 public class PlayerEntity {
 
-    private UUID uuid;
+    private final UUID uuid;
     private String discordId;
     private Integer civilisationId;
 

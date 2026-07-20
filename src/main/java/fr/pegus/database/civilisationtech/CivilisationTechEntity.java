@@ -2,8 +2,8 @@ package fr.pegus.database.civilisationtech;
 
 public class CivilisationTechEntity {
 
-    private int civilisationId;
-    private int techId;
+    private final int civilisationId;
+    private final int techId;
     private boolean unlocked;
 
     public CivilisationTechEntity(int civilisationId, int techId, boolean unlocked) {

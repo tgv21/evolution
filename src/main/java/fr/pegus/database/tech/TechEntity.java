@@ -2,7 +2,7 @@ package fr.pegus.database.tech;
 
 public class TechEntity {
 
-    private int id;
+    private final int id;
     private String filePath;
 
     public TechEntity(int id, String filePath) {

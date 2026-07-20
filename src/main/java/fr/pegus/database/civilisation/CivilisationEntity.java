@@ -2,7 +2,7 @@ package fr.pegus.database.civilisation;
 
 public class CivilisationEntity {
 
-    private int id;
+    private final int id;
     private String name;
 
     public CivilisationEntity(int id, String name) {
