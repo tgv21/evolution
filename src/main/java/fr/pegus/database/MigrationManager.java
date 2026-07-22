@@ -30,7 +30,7 @@ public class MigrationManager {
                 Migration migration = migrationClass.getDeclaredConstructor().newInstance();
                 migration.migrate(conn);
             }catch(SQLException e){
-                System.out.println("Error while migration: " + migrationClass.getName());
+                System.err.println("Error while migration: " + migrationClass.getName());
             }catch(Exception e){
                 e.printStackTrace();
             }
