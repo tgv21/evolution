@@ -73,7 +73,8 @@ public class MCDSVC extends BukkitRunnable{
         try {
             this.send();
         } catch (IOException e) {
-            e.printStackTrace();
+            this.connected = false;
+            this.socket = null;
         }
     }
 }

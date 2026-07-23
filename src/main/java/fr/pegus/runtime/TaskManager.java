@@ -14,6 +14,6 @@ public class TaskManager {
 
     public void createTasks(){
         MCDSVC proxyVoc = new MCDSVC(plugin, Main.PORT);
-        proxyVoc.runTaskTimer(plugin, 0L, 40L);
+        proxyVoc.runTaskTimer(plugin, 0L, 20L);
     }
 }

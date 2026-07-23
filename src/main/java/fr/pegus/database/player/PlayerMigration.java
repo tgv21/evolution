@@ -36,6 +36,23 @@ public class PlayerMigration implements Migration {
                 """;
         stmt.execute(request);
 
-        
+        request = """
+            INSERT INTO player(uuid, discord_id, civilisation_id)
+            VALUES('9ed52f9b-28b6-49d9-8f2b-708bb6e84191', '464468165251039242', 1)
+        """;
+        stmt.execute(request);
+
+        request = """
+            INSERT INTO player(uuid, discord_id, civilisation_id)
+            VALUES('d4b47d8e-8e42-4cf9-8849-bf7a201ff353', '629703492642013225', 1)
+        """;
+        stmt.execute(request);
+
+        request = """
+            INSERT INTO player(uuid, discord_id, civilisation_id)
+            VALUES('a1c33ae1-ae2a-4609-9253-9920ced372e6', '720626472280260698', 1)  
+        """;
+
+        stmt.execute(request);
     }
 }
