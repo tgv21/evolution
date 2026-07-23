@@ -60,6 +60,11 @@ public class MCDSVC extends BukkitRunnable{
         String cmd = sb.toString();
         PrintWriter out = new PrintWriter(this.socket.getOutputStream(), true);
         out.println(cmd);
+
+        if(out.checkError()){
+            this.connected = false;
+            this.socket = null;
+        }
     }
     
     @Override

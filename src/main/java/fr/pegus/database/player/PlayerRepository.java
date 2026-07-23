@@ -125,6 +125,23 @@ public class PlayerRepository {
         }
     }
 
+    public boolean existsDiscordId(String discordId) throws SQLException{
+        String sql = """
+            SELECT 1
+            FROM player
+            WHERE discord_id = ?
+        """;
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setString(1, discordId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
     public void update(PlayerEntity player) throws SQLException {
 
         String sql = """

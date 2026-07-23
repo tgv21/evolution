@@ -16,14 +16,15 @@ public class ManagePlayer {
         PlayerRepository repo = new PlayerRepository(Database.getInstance().getConnection());
         
         try {
+
             if(repo.exists(uuid)){
                 throw new DatabaseException("A player with this id already exists");
             }
-        } catch (SQLException e) {
-            throw new DatabaseException("Internal error");
-        }
 
-        try {
+            if(repo.existsDiscordId(discord_id)){
+                throw new DatabaseException("A player already pocesses this discord id");
+            }
+
             repo.create(uuid, discord_id, civ.getId());
         } catch (SQLException e) {
             throw new DatabaseException("Internal error");
@@ -50,7 +51,7 @@ public class ManagePlayer {
             }
 
             repo.delete(entity.getUuid());
-            
+
         } catch (SQLException e){
             throw new DatabaseException("Internal error");
         }
