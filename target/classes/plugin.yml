@@ -3,3 +3,13 @@ version: 1.0
 authors: ["TGV2107", "History54"]
 main: fr.pegus.Main
 api-version: 1.21
+
+commands:
+
+  civilisation:
+    description: Command allowing to manage civilisations
+    permission: civilisation.use
+  
+  player:
+    description: Command allowing to manage players
+    permission: player.use

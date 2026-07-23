@@ -140,6 +140,24 @@ public class CivilisationRepository {
         }
     }
 
+    public boolean existsById(int id) throws SQLException {
+
+        String sql = """
+            SELECT 1
+            FROM civilisation
+            WHERE id = ?
+        """;
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
     public void deleteFromId(int id) throws SQLException {
 
         String sql = """

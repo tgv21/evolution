@@ -9,7 +9,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import fr.pegus.database.player.PlayerEntity;
-import fr.pegus.database.player.services.PlayerGet;
+import fr.pegus.database.player.services.GetPlayer;
 
 public class MCDSVC extends BukkitRunnable{
 
@@ -41,7 +41,7 @@ public class MCDSVC extends BukkitRunnable{
         sb.append("UPDATE_POSITIONS ");
 
         for(Player player : this.plugin.getServer().getOnlinePlayers()){
-            PlayerEntity entity = PlayerGet.getFromUuid(player.getUniqueId());
+            PlayerEntity entity = GetPlayer.getFromUuid(player.getUniqueId());
             if(entity != null){
                 sb.append(entity.getDiscordId());
                 sb.append(" ");

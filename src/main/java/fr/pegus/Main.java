@@ -2,6 +2,7 @@ package fr.pegus;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
+import fr.pegus.commands.CommandManager;
 import fr.pegus.database.Database;
 import fr.pegus.runtime.TaskManager;
 
@@ -23,6 +24,11 @@ public class Main extends JavaPlugin{
         TaskManager taskManager = new TaskManager(this);
         taskManager.createTasks();
         this.getLogger().info("Tasks enabled");
+
+        this.getLogger().info("Enabling commands...");
+        CommandManager commandManager = new CommandManager(this);
+        commandManager.createCommands();
+        this.getLogger().info("Commands enabled");
 
         this.getLogger().info("Plugin Evolution loaded");
     }

@@ -20,11 +20,5 @@ public class CivilisationMigration implements Migration {
         
         Statement stmt = conn.createStatement();
         stmt.execute(request);
-
-        request = """
-            INSERT INTO civilisation(name)
-            VALUES('pegusia')
-        """;
-        stmt.execute(request);
     }
 }
