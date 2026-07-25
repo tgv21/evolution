@@ -14,17 +14,13 @@ public class CivilisationTechMigration implements Migration {
         String request = """
             CREATE TABLE IF NOT EXISTS civilisation_tech (
                 civilisation_id INTEGER NOT NULL,
-                tech_id INTEGER NOT NULL,
+                tech_path TEXT NOT NULL,
                 unlocked INTEGER NOT NULL,
 
-                PRIMARY KEY (civilisation_id, tech_id),
+                PRIMARY KEY (civilisation_id, tech_path),
 
                 FOREIGN KEY (civilisation_id)
                     REFERENCES civilisation(id)
-                    ON DELETE CASCADE,
-
-                FOREIGN KEY (tech_id)
-                    REFERENCES tech(id)
                     ON DELETE CASCADE
             );
             """;

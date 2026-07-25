@@ -3,12 +3,12 @@ package fr.pegus.database.civilisationtech;
 public class CivilisationTechEntity {
 
     private final int civilisationId;
-    private final int techId;
+    private final String techPath;
     private boolean unlocked;
 
-    public CivilisationTechEntity(int civilisationId, int techId, boolean unlocked) {
+    public CivilisationTechEntity(int civilisationId, String techPath, boolean unlocked) {
         this.civilisationId = civilisationId;
-        this.techId = techId;
+        this.techPath = techPath;
         this.unlocked = unlocked;
     }
 
@@ -16,8 +16,8 @@ public class CivilisationTechEntity {
         return civilisationId;
     }
 
-    public int getTechId() {
-        return techId;
+    public String getTechPath() {
+        return techPath;
     }
 
     public boolean isUnlocked() {

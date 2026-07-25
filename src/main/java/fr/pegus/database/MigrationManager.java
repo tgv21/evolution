@@ -7,14 +7,12 @@ import java.util.List;
 import fr.pegus.database.civilisation.CivilisationMigration;
 import fr.pegus.database.civilisationtech.CivilisationTechMigration;
 import fr.pegus.database.player.PlayerMigration;
-import fr.pegus.database.tech.TechMigration;
 
 public class MigrationManager {
 
     private static final List<Class<? extends Migration>> migrationList = List.of(
         CivilisationMigration.class,
         PlayerMigration.class,
-        TechMigration.class,
         CivilisationTechMigration.class
     );
 

@@ -24,10 +24,13 @@ c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\mai
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\player\PlayerRepository.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\player\services\GetPlayer.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\player\services\ManagePlayer.java
-c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\tech\TechEntity.java
-c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\tech\TechMigration.java
-c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\tech\TechRepository.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\handlers\ConnectionListener.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\handlers\ListenerManager.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\Main.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\runtime\MCDSVC.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\runtime\TaskManager.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\Requisite.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\Reward.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\Tech.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\TechManager.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\utils\PlayerUtils.java

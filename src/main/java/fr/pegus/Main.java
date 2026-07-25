@@ -6,6 +6,7 @@ import fr.pegus.commands.CommandManager;
 import fr.pegus.database.Database;
 import fr.pegus.handlers.ListenerManager;
 import fr.pegus.runtime.TaskManager;
+import fr.pegus.tech.TechManager;
 
 public class Main extends JavaPlugin{
 
@@ -30,6 +31,11 @@ public class Main extends JavaPlugin{
         ListenerManager listenerManager = new ListenerManager(this);
         listenerManager.registerListeners();
         this.getLogger().info("Handlers enabled");
+
+        this.getLogger().info("Enabling techs...");
+        TechManager techManager = new TechManager(this);
+        techManager.initTechs();
+        this.getLogger().info("Techs enabled");
 
         this.getLogger().info("Enabling commands...");
         CommandManager commandManager = new CommandManager(this);
