@@ -4,6 +4,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import fr.pegus.commands.CommandManager;
 import fr.pegus.database.Database;
+import fr.pegus.handlers.ListenerManager;
 import fr.pegus.runtime.TaskManager;
 
 public class Main extends JavaPlugin{
@@ -24,6 +25,11 @@ public class Main extends JavaPlugin{
         TaskManager taskManager = new TaskManager(this);
         taskManager.createTasks();
         this.getLogger().info("Tasks enabled");
+
+        this.getLogger().info("Enabling handlers...");
+        ListenerManager listenerManager = new ListenerManager(this);
+        listenerManager.registerListeners();
+        this.getLogger().info("Handlers enabled");
 
         this.getLogger().info("Enabling commands...");
         CommandManager commandManager = new CommandManager(this);
