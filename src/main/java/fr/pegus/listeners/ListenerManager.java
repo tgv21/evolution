@@ -1,4 +1,4 @@
-package fr.pegus.handlers;
+package fr.pegus.listeners;
 
 import fr.pegus.Main;
 
@@ -12,5 +12,6 @@ public class ListenerManager {
 
     public void registerListeners(){
         this.main.getServer().getPluginManager().registerEvents(new ConnectionListener(), this.main);
+        this.main.getServer().getPluginManager().registerEvents(new GuiListener(main.getGuiManager()), this.main);
     }
 }

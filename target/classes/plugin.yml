@@ -13,3 +13,6 @@ commands:
   player:
     description: Command allowing to manage players
     permission: player.use
+
+  research:
+    description: Allow to open the research gui

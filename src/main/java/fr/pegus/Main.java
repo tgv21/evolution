@@ -1,19 +1,30 @@
 package fr.pegus;
 
+import java.io.File;
+
 import org.bukkit.plugin.java.JavaPlugin;
 
 import fr.pegus.commands.CommandManager;
 import fr.pegus.database.Database;
-import fr.pegus.handlers.ListenerManager;
+import fr.pegus.listeners.ListenerManager;
 import fr.pegus.runtime.TaskManager;
 import fr.pegus.tech.TechManager;
+import fr.pegus.utils.gui.GuiManager;
 
 public class Main extends JavaPlugin{
 
+    public static File pluginFolder;
     public static final int PORT = 54000;
+
+    private GuiManager guiManager;
+    private TechManager techManager;
 
     @Override
     public void onEnable(){
+
+        Main.pluginFolder = this.getDataFolder();
+
+        this.guiManager = new GuiManager();
         
         this.getLogger().info("Loading Evolution plugin...");
 
@@ -33,7 +44,7 @@ public class Main extends JavaPlugin{
         this.getLogger().info("Handlers enabled");
 
         this.getLogger().info("Enabling techs...");
-        TechManager techManager = new TechManager(this);
+        this.techManager = new TechManager(this);
         techManager.initTechs();
         this.getLogger().info("Techs enabled");
 
@@ -43,5 +54,13 @@ public class Main extends JavaPlugin{
         this.getLogger().info("Commands enabled");
 
         this.getLogger().info("Plugin Evolution loaded");
+    }
+
+    public GuiManager getGuiManager(){
+        return this.guiManager;
+    }
+
+    public TechManager getTechManager(){
+        return this.techManager;
     }
 }

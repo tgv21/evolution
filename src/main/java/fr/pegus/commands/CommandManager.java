@@ -1,20 +1,21 @@
 package fr.pegus.commands;
 
-import org.bukkit.plugin.java.JavaPlugin;
-
+import fr.pegus.Main;
 import fr.pegus.commands.civilisation.CivilisationCommand;
 import fr.pegus.commands.player.PlayerCommand;
+import fr.pegus.commands.research.ResearchCommand;
 
 public class CommandManager {
     
-    private final JavaPlugin plugin;
+    private final Main main;
 
-    public CommandManager(JavaPlugin plugin){
-        this.plugin = plugin;
+    public CommandManager(Main main){
+        this.main = main;
     }
 
     public void createCommands(){
-        this.plugin.getCommand("civilisation").setExecutor(new CivilisationCommand());
-        this.plugin.getCommand("player").setExecutor(new PlayerCommand());
+        this.main.getCommand("civilisation").setExecutor(new CivilisationCommand());
+        this.main.getCommand("player").setExecutor(new PlayerCommand());
+        this.main.getCommand("research").setExecutor(new ResearchCommand(this.main.getTechManager()));
     }
 }

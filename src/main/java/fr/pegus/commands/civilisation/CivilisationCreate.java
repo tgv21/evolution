@@ -17,6 +17,7 @@ public class CivilisationCreate {
         }
 
         try{
+
             ManageCivilisation.createCivilisation(args[1]);
             sender.sendMessage("Civilisation " + args[1] + " created");
         }catch (DatabaseException e){

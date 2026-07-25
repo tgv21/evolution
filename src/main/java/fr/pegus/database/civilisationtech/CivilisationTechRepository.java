@@ -161,6 +161,30 @@ public class CivilisationTechRepository {
         }
     }
 
+    public boolean isUnlocked(int civilisationId, String techPath) throws SQLException {
+
+        String sql = """
+            SELECT unlocked
+            FROM civilisation_tech
+            WHERE civilisation_id = ?
+            AND tech_path = ?
+        """;
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setInt(1, civilisationId);
+            stmt.setString(2, techPath);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+
+                if (!rs.next()) {
+                    return false;
+                }
+
+                return rs.getBoolean("unlocked");
+            }
+        }
+    }
 
     public void unlock(int civilisationId, String techPath) throws SQLException {
 

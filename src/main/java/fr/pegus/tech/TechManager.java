@@ -2,36 +2,56 @@ package fr.pegus.tech;
 
 import java.io.File;
 import java.io.FileReader;
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.UUID;
 
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.entity.Player;
 
 import com.google.gson.Gson;
 
+import fr.pegus.Main;
+import fr.pegus.database.DatabaseException;
+import fr.pegus.database.player.services.GetPlayer;
+import fr.pegus.gson.GsonManager;
+import fr.pegus.tech.researchgui.ResearchGui;
+import fr.pegus.utils.gui.GuiManager;
+import net.kyori.adventure.text.Component;
+
 public class TechManager {
-    
-    private final JavaPlugin plugin;
 
-    private HashMap<String, Tech> techs;
+    private final Main main;
+    private ArrayList<Tech> techs;
 
-    public TechManager(JavaPlugin plugin){
-        this.plugin = plugin;
-        this.techs = new HashMap<String, Tech>();
+    public TechManager(Main main){
+        this.main = main;
+        this.techs = new ArrayList<Tech>();
+    }
+
+    public void openResearchGui(Player player){
+        GuiManager guiManager = main.getGuiManager();
+        UUID uuid = player.getUniqueId();
+        int id;
+        try{
+            id = GetPlayer.getFromUuid(uuid).getCivilisationId();
+            guiManager.open(player, new ResearchGui(id, this.techs));
+        } catch (DatabaseException e){
+            player.sendMessage(Component.text(e.getMessage()));
+        }
     }
 
     public void initTechs(){
         
-        File pluginFolder = this.plugin.getDataFolder();
+        File pluginFolder = Main.pluginFolder;
         if(!pluginFolder.exists()) pluginFolder.mkdir();
 
         File techsFolder = new File(pluginFolder, "techsFolder");
         if(!techsFolder.exists()) techsFolder.mkdir();
 
-        Gson gson = new Gson();
+        Gson gson = GsonManager.INSTANCE;
         for(File techFile : techsFolder.listFiles()){
             try (FileReader reader = new FileReader(techFile)){
                 Tech tech = gson.fromJson(reader, Tech.class);
-                this.techs.put(tech.getName(), tech);
+                this.techs.add(tech);
             } catch (Exception e) {
                 e.printStackTrace();
             }

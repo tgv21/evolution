@@ -2,14 +2,18 @@ package fr.pegus.tech;
 
 import java.util.List;
 
+import org.bukkit.Material;
+
+import fr.pegus.tech.requisite.Requisite;
+
 public class Tech {
 
     private String name;
     private String displayName;
     private String description;
+    private String material;
     private int researchTime;
 
-    private List<String> parents;
     private List<Requisite> requisites;
     private List<Reward> rewards;
 
@@ -26,12 +30,17 @@ public class Tech {
         return description;
     }
 
-    public int getResearchTime() {
-        return researchTime;
+    public Material getMaterial(){
+        try{
+            return Material.valueOf(material);
+        }catch(IllegalArgumentException e){
+            System.err.println("WARNING: Tech " + name + " has an invalid material name and took dirt by default");
+            return Material.DIRT;
+        }
     }
 
-    public List<String> getParents() {
-        return parents;
+    public int getResearchTime() {
+        return researchTime;
     }
 
     public List<Requisite> getRequisites() {

@@ -6,31 +6,22 @@ import fr.pegus.database.Database;
 import fr.pegus.database.DatabaseException;
 import fr.pegus.database.civilisation.CivilisationEntity;
 import fr.pegus.database.civilisation.CivilisationRepository;
+import fr.pegus.database.civilisationtech.services.ManageCivTech;
 
 public class ManageCivilisation {
     
     public static CivilisationEntity createCivilisation(String name){
         
-        CivilisationRepository repo = new CivilisationRepository(Database.getInstance().getConnection());
-        
+        CivilisationRepository civRepo = new CivilisationRepository(Database.getInstance().getConnection());
+        CivilisationEntity entity;
         try {
-            if(repo.existsByName(name)){
+            if(civRepo.existsByName(name)){
                 throw new DatabaseException("A civilisation with this name already exists");
             }
+            civRepo.create(name);
+            entity = civRepo.findByName(name).get();
+            ManageCivTech.createCivTechs(entity);
         } catch (SQLException e) {
-            throw new DatabaseException("Internal error");
-        }
-
-        try {
-            repo.create(name);
-        } catch (SQLException e) {
-            throw new DatabaseException("Internal error");
-        }
-
-        CivilisationEntity entity;
-        try{
-            entity = repo.findByName(name).get();
-        } catch (SQLException e){
             throw new DatabaseException("Internal error");
         }
 
