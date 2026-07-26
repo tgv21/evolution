@@ -70,6 +70,7 @@ public class ScoreboardManager {
             if(GetCivilisationResearch.exists(civilisation)){
                 CivilisationResearchEntity rch = GetCivilisationResearch.getByCivilisation(civilisation);
                 techName = rch.getTechPath();
+                techName = techName.substring(0, techName.length() - 5);
                 remaining = rch.getRemainingMinutes();
             }
         }catch (DatabaseException e){
@@ -86,7 +87,7 @@ public class ScoreboardManager {
         board.setLine("<dark_green>Civilisation: " + entity.getName() + "</dark_green>", -1);
         board.setLine(" ", -2);
         board.setLine("<dark_green>Researching:</dark_green>", -3);
-        board.setLine("<aqua>  " + techName.substring(0, techName.length() - 5) + "</aqua>", -4);
+        board.setLine("<aqua>  " + techName + "</aqua>", -4);
         board.setLine("<dark_green>Time: </dark_green><aqua>" + remaining +"m</aqua>", -5);
     }
 }
