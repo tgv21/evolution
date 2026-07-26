@@ -33,7 +33,7 @@ public class TechManager {
         int id;
         try{
             id = GetPlayer.getFromUuid(uuid).getCivilisationId();
-            guiManager.open(player, new ResearchGui(id, this.techs));
+            guiManager.open(player, new ResearchGui(main.getScoreboardManager(), id, this.techs));
         } catch (DatabaseException e){
             player.sendMessage(Component.text(e.getMessage()));
         }

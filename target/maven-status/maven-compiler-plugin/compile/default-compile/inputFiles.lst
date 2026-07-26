@@ -13,6 +13,11 @@ c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\mai
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisation\CivilisationRepository.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisation\services\GetCivilisation.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisation\services\ManageCivilisation.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisationresearch\CivilisationResearchEntity.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisationresearch\CivilisationResearchMigration.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisationresearch\CivilisationResearchRepository.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisationresearch\services\GetCivilisationResearch.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisationresearch\services\ManageCivilisationResearch.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisationtech\CivilisationTechEntity.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisationtech\CivilisationTechMigration.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\civilisationtech\CivilisationTechRepository.java
@@ -34,7 +39,10 @@ c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\mai
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\listeners\ListenerManager.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\Main.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\runtime\MCDSVC.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\runtime\ResearchRuntime.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\runtime\TaskManager.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\scoreboard\CivilisationScoreboard.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\scoreboard\ScoreboardManager.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\requisite\Requisite.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\requisite\TechRequisite.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\researchgui\ResearchGui.java
@@ -46,3 +54,4 @@ c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\mai
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\utils\gui\GuiButton.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\utils\gui\GuiManager.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\utils\PlayerUtils.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\utils\ScoreboardUtils.java

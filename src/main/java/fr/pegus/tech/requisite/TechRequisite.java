@@ -12,6 +12,6 @@ public class TechRequisite extends Requisite{
 
     @Override
     public boolean isMet(int civilisationId) {
-        return GetCivTech.hasUnlocked(civilisationId, this.techName);
+        return GetCivTech.hasUnlocked(civilisationId, this.techName + ".json");
     }
 }

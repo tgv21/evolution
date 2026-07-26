@@ -1,19 +1,19 @@
 package fr.pegus.runtime;
 
-import org.bukkit.plugin.java.JavaPlugin;
-
 import fr.pegus.Main;
 
 public class TaskManager {
     
-    private final JavaPlugin plugin;
+    private final Main main;
 
-    public TaskManager(JavaPlugin plugin){
-        this.plugin = plugin;
+    public TaskManager(Main main){
+        this.main = main;
     }
 
     public void createTasks(){
-        MCDSVC proxyVoc = new MCDSVC(plugin, Main.PORT);
-        proxyVoc.runTaskTimer(plugin, 0L, 20L);
+        MCDSVC proxyVoc = new MCDSVC(main, Main.PORT);
+        proxyVoc.runTaskTimer(main, 0L, 20L);
+        ResearchRuntime researchRuntime = new ResearchRuntime(main.getScoreboardManager());
+        researchRuntime.runTaskTimer(main, 0L, 1200L);
     }
 }

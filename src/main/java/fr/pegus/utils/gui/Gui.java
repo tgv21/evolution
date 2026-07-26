@@ -27,6 +27,14 @@ public abstract class Gui {
 
     public abstract void initialize();
 
+    public final void refresh() {
+
+        this.buttons.clear();
+        this.inventory.clear();
+
+        initialize();
+    }
+
     protected void addButton(GuiButton button) {
 
         buttons.put(

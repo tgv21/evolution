@@ -11,7 +11,7 @@ public class ListenerManager {
     }
 
     public void registerListeners(){
-        this.main.getServer().getPluginManager().registerEvents(new ConnectionListener(), this.main);
+        this.main.getServer().getPluginManager().registerEvents(new ConnectionListener(main.getScoreboardManager()), this.main);
         this.main.getServer().getPluginManager().registerEvents(new GuiListener(main.getGuiManager()), this.main);
     }
 }

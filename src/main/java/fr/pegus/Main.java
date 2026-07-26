@@ -8,6 +8,7 @@ import fr.pegus.commands.CommandManager;
 import fr.pegus.database.Database;
 import fr.pegus.listeners.ListenerManager;
 import fr.pegus.runtime.TaskManager;
+import fr.pegus.scoreboard.ScoreboardManager;
 import fr.pegus.tech.TechManager;
 import fr.pegus.utils.gui.GuiManager;
 
@@ -18,6 +19,7 @@ public class Main extends JavaPlugin{
 
     private GuiManager guiManager;
     private TechManager techManager;
+    private ScoreboardManager scoreboardManager;
 
     @Override
     public void onEnable(){
@@ -25,6 +27,7 @@ public class Main extends JavaPlugin{
         Main.pluginFolder = this.getDataFolder();
 
         this.guiManager = new GuiManager();
+        this.scoreboardManager = new ScoreboardManager();
         
         this.getLogger().info("Loading Evolution plugin...");
 
@@ -62,5 +65,9 @@ public class Main extends JavaPlugin{
 
     public TechManager getTechManager(){
         return this.techManager;
+    }
+
+    public ScoreboardManager getScoreboardManager(){
+        return this.scoreboardManager;
     }
 }

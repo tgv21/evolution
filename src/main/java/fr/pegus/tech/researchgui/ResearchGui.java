@@ -8,6 +8,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import fr.pegus.database.DatabaseException;
 import fr.pegus.database.civilisationtech.services.GetCivTech;
+import fr.pegus.scoreboard.ScoreboardManager;
 import fr.pegus.tech.Tech;
 import fr.pegus.tech.requisite.Requisite;
 import fr.pegus.utils.gui.Gui;
@@ -15,12 +16,14 @@ import net.kyori.adventure.text.Component;
 
 public class ResearchGui extends Gui {
 
+    private final ScoreboardManager scoreboardManager;
     private final int civilisationId;
     private final List<Tech> allTechs;
 
-    public ResearchGui(int civilisationId, List<Tech> allTechs) {
+    public ResearchGui(ScoreboardManager scoreboardManager, int civilisationId, List<Tech> allTechs) {
         super("Tech reasearch", 54);
 
+        this.scoreboardManager = scoreboardManager;
         this.civilisationId = civilisationId;
         this.allTechs = allTechs;
     }
@@ -40,7 +43,7 @@ public class ResearchGui extends Gui {
             }
 
             addButton(
-                new TechButton(slot, tech, civilisationId)
+                new TechButton(slot, this, tech, civilisationId)
             );
 
             slot++;
@@ -58,7 +61,7 @@ public class ResearchGui extends Gui {
     private boolean canResearch(Tech tech) {
 
         try{
-            if(GetCivTech.hasUnlocked(this.civilisationId, tech.getName())){
+            if(GetCivTech.hasUnlocked(this.civilisationId, tech.getName() + ".json")){
                 return false;
             }
         }catch (DatabaseException e){
@@ -112,5 +115,9 @@ public class ResearchGui extends Gui {
         item.setItemMeta(meta);
 
         return item;
+    }
+
+    public ScoreboardManager getScoreboardManager(){
+        return this.scoreboardManager;
     }
 }

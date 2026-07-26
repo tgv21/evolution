@@ -31,5 +31,23 @@ public class ManageCivTech {
         }catch (SQLException e){
             throw new DatabaseException("Internal error");
         }
+
+    }
+
+    public static void unlock(int civId, String techName){
+
+        CivilisationTechRepository repo = new CivilisationTechRepository(Database.getInstance().getConnection());
+        
+        try{
+            if(!repo.existsByIds(civId, techName)){
+                throw new DatabaseException("No tech with this civ and name exists");
+            }
+            if(repo.isUnlocked(civId, techName)){
+                throw new DatabaseException("This tech is already unlocked");
+            }
+            repo.unlock(civId, techName);
+        }catch (SQLException e){
+            throw new DatabaseException("Internal error");
+        }
     }
 }
