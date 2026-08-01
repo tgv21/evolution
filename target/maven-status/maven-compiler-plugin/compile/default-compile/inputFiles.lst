@@ -34,9 +34,12 @@ c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\mai
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\database\player\services\ManagePlayer.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\gson\GsonManager.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\gson\RequisiteDeserializer.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\gson\RestrictionDeserializer.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\listeners\ConnectionListener.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\listeners\DeathListener.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\listeners\GuiListener.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\listeners\ListenerManager.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\listeners\TechEventListener.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\Main.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\runtime\MCDSVC.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\runtime\ResearchRuntime.java
@@ -47,6 +50,8 @@ c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\mai
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\requisite\TechRequisite.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\researchgui\ResearchGui.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\researchgui\TechButton.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\restriction\BlockRestriction.java
+c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\restriction\Restriction.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\Reward.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\Tech.java
 c:\Users\Thomas\Desktop\Programmation\Projets innachevés\Java\evolution\src\main\java\fr\pegus\tech\TechManager.java

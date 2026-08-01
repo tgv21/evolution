@@ -8,7 +8,10 @@ import java.net.URL;
 import java.util.UUID;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 public class PlayerUtils {
 
@@ -65,5 +68,31 @@ public class PlayerUtils {
             e.printStackTrace();
             return null;
         }
+    }
+
+    public static void drop(Player player) {
+
+        Location location = player.getLocation();
+
+        for (ItemStack item : player.getInventory().getContents()) {
+            if (item != null && !item.getType().isAir()) {
+                player.getWorld().dropItemNaturally(location, item);
+            }
+        }
+
+        for (ItemStack item : player.getInventory().getArmorContents()) {
+            if (item != null && !item.getType().isAir()) {
+                player.getWorld().dropItemNaturally(location, item);
+            }
+        }
+
+        ItemStack offHand = player.getInventory().getItemInOffHand();
+        if (offHand != null && !offHand.getType().isAir()) {
+            player.getWorld().dropItemNaturally(location, offHand);
+        }
+
+        player.getInventory().clear();
+        player.getInventory().setArmorContents(null);
+        player.getInventory().setItemInOffHand(null);
     }
 }

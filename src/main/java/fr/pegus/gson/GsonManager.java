@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 import fr.pegus.tech.requisite.Requisite;
+import fr.pegus.tech.restriction.Restriction;
 
 public class GsonManager {
 
@@ -12,5 +13,8 @@ public class GsonManager {
             Requisite.class,
             new RequisiteDeserializer()
         )
+        .registerTypeAdapter(
+            Restriction.class,
+            new RestrictionDeserializer())
         .create();
 }

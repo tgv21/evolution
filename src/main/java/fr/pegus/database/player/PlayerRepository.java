@@ -16,11 +16,11 @@ public class PlayerRepository {
         this.connection = connection;
     }
 
-    public PlayerEntity create(UUID uuid, String discordId, int civilisationId) throws SQLException {
+    public PlayerEntity create(UUID uuid, String discordId, int civilisationId, int lifeCount) throws SQLException {
 
         String sql = """
-            INSERT INTO player(uuid, discord_id, civilisation_id)
-            VALUES(?, ?, ?)
+            INSERT INTO player(uuid, discord_id, civilisation_id, life_count)
+            VALUES(?, ?, ?, ?)
         """;
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -28,13 +28,15 @@ public class PlayerRepository {
             stmt.setString(1, uuid.toString());
             stmt.setString(2, discordId);
             stmt.setInt(3, civilisationId);
+            stmt.setInt(4, lifeCount);
 
             stmt.executeUpdate();
 
             return new PlayerEntity(
                 uuid,
                 discordId,
-                civilisationId
+                civilisationId,
+                lifeCount
             );
         }
     }
@@ -125,7 +127,8 @@ public class PlayerRepository {
         }
     }
 
-    public boolean existsDiscordId(String discordId) throws SQLException{
+    public boolean existsDiscordId(String discordId) throws SQLException {
+
         String sql = """
             SELECT 1
             FROM player
@@ -147,7 +150,8 @@ public class PlayerRepository {
         String sql = """
             UPDATE player
             SET discord_id = ?,
-                civilisation_id = ?
+                civilisation_id = ?,
+                life_count = ?
             WHERE uuid = ?
         """;
 
@@ -155,7 +159,8 @@ public class PlayerRepository {
 
             stmt.setString(1, player.getDiscordId());
             stmt.setInt(2, player.getCivilisationId());
-            stmt.setString(3, player.getUuid().toString());
+            stmt.setInt(3, player.getLifeCount());
+            stmt.setString(4, player.getUuid().toString());
 
             stmt.executeUpdate();
         }
@@ -181,7 +186,40 @@ public class PlayerRepository {
         return new PlayerEntity(
             UUID.fromString(rs.getString("uuid")),
             rs.getString("discord_id"),
-            rs.getInt("civilisation_id")
+            rs.getInt("civilisation_id"),
+            rs.getInt("life_count")
         );
+    }
+
+    public void decrementLifeCount(UUID uuid) throws SQLException {
+
+        String sql = """
+            UPDATE player
+            SET life_count = MAX(life_count - 1, 0)
+            WHERE uuid = ?
+        """;
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setString(1, uuid.toString());
+
+            stmt.executeUpdate();
+        }
+    }
+
+    public void resetLifeCount(UUID uuid) throws SQLException {
+
+        String sql = """
+            UPDATE player
+            SET life_count = 0
+            WHERE uuid = ?
+        """;
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setString(1, uuid.toString());
+
+            stmt.executeUpdate();
+        }
     }
 }

@@ -23,6 +23,8 @@ fr\pegus\commands\civilisation\CivilisationList.class
 fr\pegus\database\civilisation\CivilisationMigration.class
 fr\pegus\runtime\ResearchRuntime.class
 fr\pegus\database\player\PlayerEntity.class
+fr\pegus\listeners\TechEventListener.class
+fr\pegus\tech\restriction\BlockRestriction.class
 fr\pegus\tech\Tech.class
 fr\pegus\scoreboard\ScoreboardManager.class
 fr\pegus\database\civilisationtech\CivilisationTechEntity.class
@@ -30,11 +32,14 @@ fr\pegus\database\civilisationresearch\services\GetCivilisationResearch.class
 fr\pegus\commands\CommandManager.class
 fr\pegus\commands\player\PlayerList.class
 fr\pegus\database\civilisation\services\ManageCivilisation.class
+fr\pegus\listeners\DeathListener.class
+fr\pegus\tech\restriction\Restriction.class
 fr\pegus\database\player\PlayerMigration.class
 fr\pegus\gson\RequisiteDeserializer.class
 fr\pegus\tech\TechManager.class
 fr\pegus\tech\Reward.class
 fr\pegus\database\MigrationManager.class
+fr\pegus\gson\RestrictionDeserializer.class
 fr\pegus\listeners\GuiListener.class
 fr\pegus\scoreboard\CivilisationScoreboard.class
 fr\pegus\runtime\TaskManager.class

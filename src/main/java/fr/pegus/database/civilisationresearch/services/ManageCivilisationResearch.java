@@ -4,6 +4,7 @@ import java.sql.SQLException;
 
 import fr.pegus.database.Database;
 import fr.pegus.database.DatabaseException;
+import fr.pegus.database.civilisation.CivilisationRepository;
 import fr.pegus.database.civilisationresearch.CivilisationResearchEntity;
 import fr.pegus.database.civilisationresearch.CivilisationResearchRepository;
 
@@ -11,6 +12,11 @@ public class ManageCivilisationResearch {
 
     private static final CivilisationResearchRepository repo =
         new CivilisationResearchRepository(
+            Database.getInstance().getConnection()
+        );
+
+    private static final CivilisationRepository civRepo =
+        new CivilisationRepository(
             Database.getInstance().getConnection()
         );
 
@@ -44,6 +50,10 @@ public class ManageCivilisationResearch {
 
         try {
 
+            if(!civRepo.existsById(entity.getCivilisationId())){
+                throw new DatabaseException("There is no civilisation with this id");
+            }
+            
             repo.decrementRemainingMinutes(
                 entity.getCivilisationId()
             );

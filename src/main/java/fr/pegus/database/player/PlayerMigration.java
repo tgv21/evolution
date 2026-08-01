@@ -10,18 +10,22 @@ public class PlayerMigration implements Migration {
 
     @Override
     public void migrate(Connection conn) throws SQLException {
-        
+
         String request = """
             CREATE TABLE IF NOT EXISTS player (
                 uuid TEXT PRIMARY KEY,
                 discord_id TEXT NOT NULL UNIQUE,
                 civilisation_id INTEGER NOT NULL,
+                life_count INTEGER NOT NULL,
 
-                FOREIGN KEY (civilisation_id) REFERENCES civilisation(id) ON DELETE CASCADE
+                FOREIGN KEY (civilisation_id)
+                    REFERENCES civilisation(id)
+                    ON DELETE CASCADE
             );
             """;
 
-        Statement stmt = conn.createStatement();
-        stmt.execute(request);
+        try (Statement stmt = conn.createStatement()) {
+            stmt.execute(request);
+        }
     }
 }

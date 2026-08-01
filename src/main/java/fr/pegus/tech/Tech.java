@@ -5,6 +5,7 @@ import java.util.List;
 import org.bukkit.Material;
 
 import fr.pegus.tech.requisite.Requisite;
+import fr.pegus.tech.restriction.Restriction;
 
 public class Tech {
 
@@ -15,6 +16,7 @@ public class Tech {
     private int researchTime;
 
     private List<Requisite> requisites;
+    private List<Restriction> restrictions;
     private List<Reward> rewards;
 
 
@@ -45,6 +47,10 @@ public class Tech {
 
     public List<Requisite> getRequisites() {
         return requisites;
+    }
+
+    public List<Restriction> getRestrictions(){
+        return restrictions;
     }
 
     public List<Reward> getRewards() {

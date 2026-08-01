@@ -25,36 +25,23 @@ public class Main extends JavaPlugin{
     public void onEnable(){
 
         Main.pluginFolder = this.getDataFolder();
-
-        this.guiManager = new GuiManager();
-        this.scoreboardManager = new ScoreboardManager();
         
         this.getLogger().info("Loading Evolution plugin...");
 
-        this.getLogger().info("Enabling database...");
         Database db = Database.getInstance();
         db.migrate();
-        this.getLogger().info("Database enabled");
         
-        this.getLogger().info("Enabling tasks...");
+        this.guiManager = new GuiManager();
+        this.scoreboardManager = new ScoreboardManager();
         TaskManager taskManager = new TaskManager(this);
-        taskManager.createTasks();
-        this.getLogger().info("Tasks enabled");
-
-        this.getLogger().info("Enabling handlers...");
         ListenerManager listenerManager = new ListenerManager(this);
-        listenerManager.registerListeners();
-        this.getLogger().info("Handlers enabled");
-
-        this.getLogger().info("Enabling techs...");
         this.techManager = new TechManager(this);
-        techManager.initTechs();
-        this.getLogger().info("Techs enabled");
-
-        this.getLogger().info("Enabling commands...");
         CommandManager commandManager = new CommandManager(this);
+
+        taskManager.createTasks();
+        listenerManager.registerListeners();
+        techManager.initTechs();
         commandManager.createCommands();
-        this.getLogger().info("Commands enabled");
 
         this.getLogger().info("Plugin Evolution loaded");
     }

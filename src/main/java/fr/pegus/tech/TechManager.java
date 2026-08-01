@@ -57,4 +57,8 @@ public class TechManager {
             }
         }
     }
+
+    public ArrayList<Tech> getTechs(){
+        return this.techs;
+    }
 }
